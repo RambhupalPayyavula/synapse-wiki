@@ -9,14 +9,15 @@ regenerated: 2026-07-18
 *Regenerated view, not hand-maintained — scanned from `status:` frontmatter across
 `wiki/concepts/` and `wiki/tools/`, grouped by subdomain. See `CLAUDE.md` →
 "Track learning progress" for how this is built. Freeform notes go in the*
-*`## Notes` *section at the bottom and are preserved across regenerations.*
+*`## Notes` section at the bottom and are preserved across regenerations.*
 
-No concept or tool pages exist yet — nothing to group. This will populate as
-sources are ingested and pages get a `status:` field.
+All 17 pages below come from the [[llm101n]] path (see `wiki/paths/llm101n.md`
+for the ordered version — sequence matters there in a way this flat, tag-grouped
+view doesn't capture).
 
 ## Data Engineering
 
-*(none yet)*
+**Not Started:** [[device-speed]], [[mixed-precision]], [[distributed-training]], [[llm-datasets]], [[deployment]]
 
 ## Data Science
 
@@ -24,11 +25,11 @@ sources are ingested and pages get a `status:` field.
 
 ## Machine Learning
 
-*(none yet)*
+**Not Started:** [[bigram-language-model]], [[micrograd]], [[n-gram-model]], [[attention]], [[transformer]], [[tokenization]], [[optimization]], [[device-speed]], [[mixed-precision]], [[distributed-training]], [[llm-datasets]], [[kv-cache]], [[quantization]], [[supervised-finetuning]], [[rlhf]], [[multimodal]]
 
 ## Generative AI
 
-*(none yet)*
+**Not Started:** [[bigram-language-model]], [[attention]], [[transformer]], [[tokenization]], [[kv-cache]], [[quantization]], [[supervised-finetuning]], [[rlhf]], [[deployment]], [[multimodal]]
 
 ## Agentic AI
 
@@ -36,8 +37,10 @@ sources are ingested and pages get a `status:` field.
 
 ## Gaps
 
-*(none yet — will list concepts/tools referenced elsewhere in the wiki but with no
-dedicated page)*
+Appendix topics from [[llm101n]] mentioned but with no page yet — create one the
+first time a chapter actually needs it: Assembly/C/Python, integer/float/string
+representations, tensor shapes/views/strides, PyTorch/JAX, GPT/Llama/MoE
+architectures, multimodal formats (VQVAE/VQGAN/diffusion).
 
 ## Notes
 

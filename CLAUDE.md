@@ -24,6 +24,7 @@ wiki/                 Everything here is LLM-owned and LLM-written.
                        These are the "state of my understanding" pages — update them, don't just append to them.
   learning-log.md     Append-only personal journal: dated entries of what the human learned and what's still fuzzy.
   learning-roadmap.md Regenerated view (not hand-maintained) of concepts/tools grouped by learning status and gaps, per subdomain.
+  paths/              Ordered learning paths / syllabi (e.g. an external course outline). One page per path, sequencing existing concept pages.
 
 blog-drafts/          Blog posts drafted from the wiki. Not immutable — iterate freely.
 ```
@@ -41,7 +42,7 @@ Every wiki page (concepts, tools, sources, syntheses, blog-drafts) starts with:
 ```yaml
 ---
 title: <human-readable title>
-type: concept | tool | source | synthesis | blog-draft
+type: concept | tool | source | synthesis | blog-draft | path
 tags: [data-engineering, data-science, ml, genai, agentic-ai]   # subset that applies, at least one
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -155,6 +156,35 @@ unless the human says they already know the material. When discussing a concept 
 depth with the human, ask (or infer from the conversation) whether its status
 should move to `learning` or `learned`, and update the page.
 
+### Follow a learning path
+
+`wiki/paths/*.md` holds ordered syllabi (usually sourced from an external
+curriculum, like a course outline) — a numbered sequence of steps, each linking
+a `wiki/concepts/` page. Use this instead of (not in addition to) treating the
+whole syllabus as a flat set of gaps: sequence matters here, so a path page
+carries that ordering explicitly rather than relying on the tag-grouped, order-
+less `learning-roadmap.md`.
+
+Paths are often studied with **no raw source material** — the human learns the
+step live in conversation with you rather than by handing you a document. When
+that happens, the ingest workflow above doesn't apply as written; instead:
+
+1. Teach the step in conversation — go as deep as the human wants.
+2. Afterward, update that step's concept page with what was actually covered
+   (not a placeholder anymore), and flip its `status` (see "Track learning
+   progress").
+3. Update the status column in the path page to match — the two must not
+   drift apart.
+4. Add a dated entry to `wiki/learning-log.md`.
+5. If the human does bring in a real external source for a step (a paper, a
+   video, someone's writeup), run the normal ingest workflow for it and cite
+   it on the concept page — conversational teaching and sourced ingestion can
+   both contribute to the same concept page over time.
+
+A path's own page cites the syllabus origin (e.g. a `wiki/sources/` page for
+the repo/course it came from) in its `source:` frontmatter field, even though
+individual steps may have no source of their own yet.
+
 ### Lint
 
 Run when the human asks for a health check, or proactively suggest one after
@@ -168,6 +198,8 @@ several ingests pile up. Check for:
 - Data gaps worth closing with a web search or a new source suggestion.
 - Whether `wiki/learning-roadmap.md` is stale relative to current `status:` fields
   (regenerate it as part of the lint pass).
+- Whether any `wiki/paths/*.md` status column has drifted from the `status:`
+  frontmatter on the concept pages it links to.
 
 Report findings, don't silently fix everything — let the human decide what's worth
 the edit.
