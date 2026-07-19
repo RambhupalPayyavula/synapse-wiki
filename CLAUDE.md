@@ -22,6 +22,8 @@ wiki/                 Everything here is LLM-owned and LLM-written.
   sources/            One page per ingested raw source: summary + key takeaways + links to concepts/tools it touches.
   syntheses/          Evolving thesis pages, one per subdomain: data-engineering.md, data-science.md, ml.md, genai.md, agentic-ai.md.
                        These are the "state of my understanding" pages — update them, don't just append to them.
+  learning-log.md     Append-only personal journal: dated entries of what the human learned and what's still fuzzy.
+  learning-roadmap.md Regenerated view (not hand-maintained) of concepts/tools grouped by learning status and gaps, per subdomain.
 
 blog-drafts/          Blog posts drafted from the wiki. Not immutable — iterate freely.
 ```
@@ -50,6 +52,21 @@ sources: ["[[some-source-page]]", ...]     # wiki-links to source pages this pag
 Use Obsidian-style `[[page-name]]` links (filename without `.md`, no path) for all
 internal cross-references, in both frontmatter and body. Link liberally — a link to
 a page that doesn't exist yet is fine, it flags a page worth creating.
+
+`wiki/concepts/` and `wiki/tools/` pages additionally carry a `status` field, since
+these are the "things to learn" pages:
+
+```yaml
+status: not-started | learning | learned
+```
+
+- `not-started` — the page exists (e.g. created because a source mentioned it) but
+  the human hasn't actually studied it yet.
+- `learning` — actively being studied; still forming understanding.
+- `learned` — the human has a working understanding of it.
+
+This is the human's personal learning state, not a claim about how well-documented
+the page is — a `not-started` page can still have a full summary from a source.
 
 ## Operations
 
@@ -104,6 +121,40 @@ batch/unsupervised pass over multiple sources.
    `wiki/sources/` page for it too — a published post is itself a source future
    ingests/queries can reference.
 
+### Track learning progress
+
+Two files, kept distinct:
+
+- **`wiki/learning-log.md`** — append-only personal journal, the human's side of
+  the record (as opposed to `wiki/log.md`, which is *your* maintenance log). Add an
+  entry whenever the human says they've learned/reviewed something, or after a
+  substantive Q&A exchange that clearly moved their understanding. Ask before
+  logging if it's ambiguous whether something counts. Format:
+
+  ```
+  ## [YYYY-MM-DD] <topic>
+  - what's now understood
+  - what's still fuzzy / open questions
+  - links: [[concept-page]], [[tool-page]]
+  ```
+
+- **`wiki/learning-roadmap.md`** — not hand-maintained. Regenerate it by scanning
+  `status:` frontmatter across `wiki/concepts/` and `wiki/tools/`, grouped by
+  subdomain tag, into Learned / Learning / Not Started. Also include a **Gaps**
+  section: names that appear as `[[wiki-links]]` or in source/synthesis pages but
+  have no concept/tool page at all yet — these are candidate next-things-to-learn,
+  not just untracked pages.
+
+  Regenerate on request, or proactively offer to after an ingest adds several new
+  `not-started` pages. Since it's derived, it's fine to fully rewrite it each time
+  rather than diffing — but preserve any freeform notes the human has added under a
+  `## Notes` section at the bottom, if present.
+
+When ingesting a source, new concept/tool pages default to `status: not-started`
+unless the human says they already know the material. When discussing a concept in
+depth with the human, ask (or infer from the conversation) whether its status
+should move to `learning` or `learned`, and update the page.
+
 ### Lint
 
 Run when the human asks for a health check, or proactively suggest one after
@@ -115,6 +166,8 @@ several ingests pile up. Check for:
 - Concepts/tools mentioned repeatedly across pages but with no dedicated page yet.
 - Missing cross-references between pages that clearly relate.
 - Data gaps worth closing with a web search or a new source suggestion.
+- Whether `wiki/learning-roadmap.md` is stale relative to current `status:` fields
+  (regenerate it as part of the lint pass).
 
 Report findings, don't silently fix everything — let the human decide what's worth
 the edit.
@@ -122,8 +175,9 @@ the edit.
 ## index.md format
 
 Organize by section (Concepts / Tools / Sources / Syntheses / Blog Drafts). Each
-entry: link, one-line summary, tags. Update on every ingest and every time a page
-is added or materially changed.
+entry: link, one-line summary, tags, and — for concepts/tools — the current
+`status`. Update on every ingest and every time a page is added or materially
+changed.
 
 ## log.md format
 
@@ -136,6 +190,9 @@ it stays greppable:
 ## [YYYY-MM-DD] lint
 ## [YYYY-MM-DD] blog-draft | <post title>
 ```
+
+This is separate from `wiki/learning-log.md`, which is the human's own journal, not
+a maintenance record — see "Track learning progress" above.
 
 Followed by 1-3 bullets on what happened / what changed. `grep "^## \[" wiki/log.md
 | tail -5` should give a readable recent history.
